@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentur Projektmanagement</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Agentur Projektmanagement</h1>
+            <div class="user-info">
+                <label for="mitarbeiter-name">Mitarbeiter:</label>
+                <input type="text" id="mitarbeiter-name" placeholder="Ihr Name" value="Max Mustermann">
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="tab-btn" data-tab="projekte">Projekte</button>
+            <button class="tab-btn" data-tab="aufgaben">Aufgaben</button>
+            <button class="tab-btn" data-tab="zeiterfassung">Zeiterfassung</button>
+            <button class="tab-btn" data-tab="auswertungen">Auswertungen</button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <h2>Dashboard Übersicht</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Aktive Projekte</h3>
+                    <div class="stat-value" id="stat-projekte">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Offene Aufgaben</h3>
+                    <div class="stat-value" id="stat-aufgaben">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Stunden diese Woche</h3>
+                    <div class="stat-value" id="stat-stunden">0</div>
+                </div>
+            </div>
+
+            <div class="timer-widget">
+                <h3>Zeiterfassung</h3>
+                <div id="timer-display">
+                    <div class="timer-time">00:00:00</div>
+                    <div class="timer-status">Kein Timer läuft</div>
+                </div>
+                <div id="timer-controls">
+                    <button id="start-timer-btn" class="btn btn-success">Timer starten</button>
+                    <button id="stop-timer-btn" class="btn btn-danger" style="display:none;">Timer stoppen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projekte Tab -->
+        <div id="projekte" class="tab-content">
+            <div class="section-header">
+                <h2>Projekte</h2>
+                <button class="btn btn-primary" id="neues-projekt-btn">+ Neues Projekt</button>
+            </div>
+            <div id="projekte-liste" class="liste"></div>
+
+            <!-- Projekt Modal -->
+            <div id="projekt-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h3 id="projekt-modal-title">Neues Projekt</h3>
+                    <form id="projekt-form">
+                        <input type="hidden" id="projekt-id">
+                        <div class="form-group">
+                            <label>Projektname*</label>
+                            <input type="text" id="projekt-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kunde</label>
+                            <input type="text" id="projekt-kunde">
+                        </div>
+                        <div class="form-group">
+                            <label>Beschreibung</label>
+                            <textarea id="projekt-beschreibung" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="projekt-status">
+                                <option value="aktiv">Aktiv</option>
+                                <option value="pausiert">Pausiert</option>
+                                <option value="abgeschlossen">Abgeschlossen</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Speichern</button>
+                            <button type="button" class="btn btn-secondary close-modal">Abbrechen</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aufgaben Tab -->
+        <div id="aufgaben" class="tab-content">
+            <div class="section-header">
+                <h2>Aufgaben</h2>
+                <button class="btn btn-primary" id="neue-aufgabe-btn">+ Neue Aufgabe</button>
+            </div>
+            <div class="filter-bar">
+                <select id="aufgaben-projekt-filter">
+                    <option value="">Alle Projekte</option>
+                </select>
+                <select id="aufgaben-status-filter">
+                    <option value="">Alle Status</option>
+                    <option value="offen">Offen</option>
+                    <option value="in_bearbeitung">In Bearbeitung</option>
+                    <option value="abgeschlossen">Abgeschlossen</option>
+                </select>
+            </div>
+            <div id="aufgaben-liste" class="liste"></div>
+
+            <!-- Aufgaben Modal -->
+            <div id="aufgabe-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h3 id="aufgabe-modal-title">Neue Aufgabe</h3>
+                    <form id="aufgabe-form">
+                        <input type="hidden" id="aufgabe-id">
+                        <div class="form-group">
+                            <label>Projekt*</label>
+                            <select id="aufgabe-projekt" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Titel*</label>
+                            <input type="text" id="aufgabe-titel" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Beschreibung</label>
+                            <textarea id="aufgabe-beschreibung" rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Priorität</label>
+                                <select id="aufgabe-prioritaet">
+                                    <option value="niedrig">Niedrig</option>
+                                    <option value="mittel" selected>Mittel</option>
+                                    <option value="hoch">Hoch</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select id="aufgabe-status">
+                                    <option value="offen">Offen</option>
+                                    <option value="in_bearbeitung">In Bearbeitung</option>
+                                    <option value="abgeschlossen">Abgeschlossen</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Zugewiesen an</label>
+                                <input type="text" id="aufgabe-zugewiesen">
+                            </div>
+                            <div class="form-group">
+                                <label>Fällig am</label>
+                                <input type="date" id="aufgabe-faellig">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Speichern</button>
+                            <button type="button" class="btn btn-secondary close-modal">Abbrechen</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zeiterfassung Tab -->
+        <div id="zeiterfassung" class="tab-content">
+            <div class="section-header">
+                <h2>Zeiterfassung</h2>
+                <button class="btn btn-primary" id="manueller-eintrag-btn">+ Manueller Eintrag</button>
+            </div>
+            <div class="filter-bar">
+                <select id="zeit-projekt-filter">
+                    <option value="">Alle Projekte</option>
+                </select>
+                <input type="date" id="zeit-von-datum">
+                <input type="date" id="zeit-bis-datum">
+                <button class="btn btn-secondary" id="zeit-filter-btn">Filtern</button>
+            </div>
+            <div id="zeiterfassung-liste" class="liste"></div>
+
+            <!-- Zeit Modal -->
+            <div id="zeit-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h3>Manueller Zeiteintrag</h3>
+                    <form id="zeit-form">
+                        <div class="form-group">
+                            <label>Projekt*</label>
+                            <select id="zeit-projekt" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Aufgabe</label>
+                            <select id="zeit-aufgabe">
+                                <option value="">Keine spezifische Aufgabe</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Beschreibung</label>
+                            <textarea id="zeit-beschreibung" rows="2"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Start*</label>
+                                <input type="datetime-local" id="zeit-start" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Ende*</label>
+                                <input type="datetime-local" id="zeit-ende" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Speichern</button>
+                            <button type="button" class="btn btn-secondary close-modal">Abbrechen</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Timer Start Modal -->
+            <div id="timer-start-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h3>Timer starten</h3>
+                    <form id="timer-start-form">
+                        <div class="form-group">
+                            <label>Projekt*</label>
+                            <select id="timer-projekt" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Aufgabe</label>
+                            <select id="timer-aufgabe">
+                                <option value="">Keine spezifische Aufgabe</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Beschreibung</label>
+                            <input type="text" id="timer-beschreibung">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Starten</button>
+                            <button type="button" class="btn btn-secondary close-modal">Abbrechen</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auswertungen Tab -->
+        <div id="auswertungen" class="tab-content">
+            <h2>Auswertungen & Statistiken</h2>
+
+            <div class="auswertung-section">
+                <h3>Zeitauswertung pro Projekt</h3>
+                <div class="filter-bar">
+                    <input type="date" id="report-von-datum">
+                    <input type="date" id="report-bis-datum">
+                    <button class="btn btn-secondary" id="report-laden-btn">Laden</button>
+                </div>
+                <div id="zeit-pro-projekt" class="report-table"></div>
+            </div>
+
+            <div class="auswertung-section">
+                <h3>Zeitauswertung pro Mitarbeiter</h3>
+                <div id="zeit-pro-mitarbeiter" class="report-table"></div>
+            </div>
+
+            <div class="auswertung-section">
+                <h3>Aufgaben-Status Übersicht</h3>
+                <div id="aufgaben-status-chart" class="chart-container"></div>
+            </div>
+
+            <div class="auswertung-section">
+                <h3>Produktivität (Letzte 30 Tage)</h3>
+                <div id="produktivitaet-chart" class="chart-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
